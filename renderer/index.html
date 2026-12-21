@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://*.supabase.co wss://*.supabase.co; style-src 'self'; img-src 'self' data:">
+<title>Унисон</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<section id="auth">
+  <h1 class="brand">Унисон</h1>
+  <div class="tabs"><button id="t-in" class="on">Вход</button><button id="t-up">Регистрация</button></div>
+  <form id="f-in">
+    <label>Почта<input id="in-mail" type="email" required></label>
+    <label>Пароль<input id="in-pass" type="password" required></label>
+    <button class="y wide">Войти</button>
+  </form>
+  <form id="f-up" hidden>
+    <label>Ник<input id="up-name" maxlength="20" placeholder="латиница, цифры, _" required></label>
+    <label>Почта<input id="up-mail" type="email" required></label>
+    <label>Пароль<input id="up-pass" type="password" minlength="6" required></label>
+    <button class="y wide">Создать аккаунт</button>
+  </form>
+  <p id="msg" class="msg"></p>
+</section>
+
+<section id="lobby" hidden>
+  <div class="row"><h1 class="brand">Унисон</h1><span class="grow"></span><b id="me"></b><button id="logout" class="g">Выйти</button></div>
+  <div class="card"><h2>Новая комната</h2>
+    <div class="row"><input id="new-title" placeholder="Название, например «Вечер пятницы»" class="grow"><button id="create" class="y">Создать</button></div></div>
+  <div class="card"><h2>Войти по коду</h2>
+    <div class="row"><input id="join-code" placeholder="Код комнаты" maxlength="6" class="grow"><button id="join" class="y">Присоединиться</button></div></div>
+  <p id="lmsg" class="msg"></p>
+</section>
+
+<section id="room" hidden>
+  <div class="row"><h1 id="rtitle" class="brand"></h1><span class="grow"></span>
+    <button id="rcode" class="g" title="Скопировать код"></button><button id="leave" class="r">Выйти</button></div>
+  <div class="card np">
+    <div class="cover"></div>
+    <div class="grow">
+      <p id="np-title" class="track"></p><p id="np-artist" class="muted"></p>
+      <p id="time" class="time">0:00</p>
+      <div class="row">
+        <button id="back" class="g">−10 с</button><button id="pp" class="y">Играть</button><button id="fwd" class="g">+10 с</button>
+        <button id="openl" class="g" hidden>Открыть в Яндекс.Музыке</button>
+      </div>
+    </div>
+  </div>
+  <form id="ctl" class="card" hidden>
+    <h2>Сменить трек</h2>
+    <input id="c-link" placeholder="Ссылка на трек в Яндекс.Музыке">
+    <div class="row"><input id="c-title" placeholder="Название" class="grow"><input id="c-artist" placeholder="Автор" class="grow"></div>
+    <button class="y">Включить для всех</button>
+  </form>
+  <div class="card"><h2>Участники</h2><ul id="mem"></ul></div>
+  <p id="rmsg" class="msg"></p>
+</section>
+
+<script src="../node_modules/@supabase/supabase-js/dist/umd/supabase.js"></script>
+<script src="app.js"></script>
+</body></html>

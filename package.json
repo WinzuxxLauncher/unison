@@ -1,0 +1,18 @@
+{
+  "name": "unison",
+  "version": "1.0.0",
+  "description": "Унисон: слушайте музыку вместе",
+  "main": "main.js",
+  "author": "WinzuxxLauncher",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win" },
+  "dependencies": { "@supabase/supabase-js": "2.45.4", "electron-updater": "6.3.9" },
+  "devDependencies": { "electron": "33.2.1", "electron-builder": "25.1.8" },
+  "build": {
+    "appId": "app.unison.music",
+    "productName": "Unison",
+    "files": ["main.js", "preload.js", "renderer/**/*"],
+    "win": { "target": "nsis", "artifactName": "Unison-Setup-${version}.exe" },
+    "nsis": { "oneClick": true, "perMachine": false },
+    "publish": [{ "provider": "github", "owner": "WinzuxxLauncher", "repo": "unison", "releaseType": "release" }]
+  }
+}
